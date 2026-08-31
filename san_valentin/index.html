@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Una sorpresa para ti ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: "Segoe UI", sans-serif;
+
+            background:
+                radial-gradient(circle at top, #ffb6c9 0%, transparent 40%),
+                linear-gradient(135deg, #ff758c, #ff7eb3);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+        }
+
+        /* =========================================
+           CORAZONES DEL FONDO
+        ========================================= */
+
+        .background-heart {
+            position: fixed;
+            bottom: -50px;
+
+            pointer-events: none;
+
+            animation: floatHeart linear infinite;
+
+            opacity: 0.7;
+
+            z-index: 1;
+        }
+
+        @keyframes floatHeart {
+
+            0% {
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform:
+                    translateY(-110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =========================================
+           PANTALLA DEL SOBRE
+        ========================================= */
+
+        #envelopeScreen {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-direction: column;
+
+            z-index: 50;
+
+            transition:
+                opacity 1s ease,
+                visibility 1s ease;
+        }
+
+        #envelopeScreen.hidden {
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+        }
+
+
+        .envelope-title {
+
+            color: white;
+
+            font-size:
+                clamp(25px, 5vw, 40px);
+
+            margin-bottom: 35px;
+
+            text-align: center;
+
+            text-shadow:
+                0 4px 10px rgba(100, 0, 30, 0.25);
+
+            animation:
+                titleFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+
+        /* =========================================
+           SOBRE
+        ========================================= */
+
+        .envelope-container {
+
+            width: 330px;
+
+            height: 230px;
+
+            position: relative;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.3s ease;
+        }
+
+        .envelope-container:hover {
+
+            transform: scale(1.05);
+        }
+
+
+        .envelope {
+
+            width: 100%;
+
+            height: 100%;
+
+            position: relative;
+        }
+
+
+        /* Parte principal */
+
+        .envelope-body {
+
+            position: absolute;
+
+            bottom: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 80%;
+
+            background: #ff4f70;
+
+            border-radius:
+                0 0 15px 15px;
+
+            box-shadow:
+                0 15px 35px
+                rgba(100, 0, 30, 0.3);
+
+            z-index: 3;
+
+            overflow: hidden;
+        }
+
+
+        /* Triángulo izquierdo */
+
+        .envelope-body::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+
+            bottom: 0;
+
+            width: 0;
+
+            height: 0;
+
+            border-top:
+                95px solid transparent;
+
+            border-bottom:
+                95px solid transparent;
+
+            border-left:
+                165px solid #ff6b85;
+
+            z-index: 5;
+        }
+
+
+        /* Triángulo derecho */
+
+        .envelope-body::after {
+
+            content: "";
+
+            position: absolute;
+
+            right: 0;
+
+            bottom: 0;
+
+            width: 0;
+
+            height: 0;
+
+            border-top:
+                95px solid transparent;
+
+            border-bottom:
+                95px solid transparent;
+
+            border-right:
+                165px solid #ff6b85;
+
+            z-index: 5;
+        }
+
+
+        /* =========================================
+           TAPA DEL SOBRE
+        ========================================= */
+
+        .envelope-flap {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 55%;
+
+            background: #ff365d;
+
+            clip-path:
+                polygon(
+                    0 0,
+                    100% 0,
+                    50% 100%
+                );
+
+            transform-origin: top;
+
+            transition:
+                transform 1s ease;
+
+            z-index: 7;
+        }
+
+
+        /* =========================================
+           CARTA
+        ========================================= */
+
+        .letter {
+
+            position: absolute;
+
+            left: 10%;
+
+            bottom: 5%;
+
+            width: 80%;
+
+            height: 75%;
+
+            background: #fff8fa;
+
+            border-radius: 8px;
+
+            z-index: 2;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            color: #ff416c;
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0, 0, 0, 0.15);
+
+            transition:
+                transform 1s ease;
+        }
+
+
+        .letter span {
+
+            font-size: 35px;
+        }
+
+
+        /* =========================================
+           SOBRE ABIERTO
+        ========================================= */
+
+        .envelope-container.open
+        .envelope-flap {
+
+            transform:
+                rotateX(180deg);
+
+            z-index: 1;
+        }
+
+
+        .envelope-container.open
+        .letter {
+
+            transform:
+                translateY(-150px);
+
+            z-index: 6;
+        }
+
+
+        .open-text {
+
+            margin-top: 45px;
+
+            color: white;
+
+            font-size: 18px;
+
+            animation:
+                pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+
+        /* =========================================
+           PANTALLA PRINCIPAL
+        ========================================= */
+
+        #mainCard {
+
+            width: min(90%, 550px);
+
+            padding: 50px 35px;
+
+            text-align: center;
+
+            background:
+                rgba(255, 255, 255, 0.25);
+
+            backdrop-filter: blur(15px);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.5);
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 20px 50px
+                rgba(100, 0, 30, 0.25);
+
+            position: relative;
+
+            z-index: 10;
+
+            display: none;
+
+            animation:
+                appear 1s ease;
+        }
+
+
+        @keyframes appear {
+
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+
+        .main-heart {
+
+            font-size: 80px;
+
+            animation:
+                heartbeat 1.2s infinite;
+
+            margin-bottom: 15px;
+        }
+
+
+        @keyframes heartbeat {
+
+            0% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.15);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+
+            60% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+
+        h1 {
+
+            color: white;
+
+            font-size:
+                clamp(32px, 6vw, 52px);
+
+            text-shadow:
+                0 4px 10px
+                rgba(120, 0, 30, 0.3);
+
+            margin-bottom: 20px;
+        }
+
+
+        .description {
+
+            color: white;
+
+            font-size: 18px;
+
+            line-height: 1.6;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* =========================================
+           BOTONES
+        ========================================= */
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 25px;
+
+            position: relative;
+        }
+
+
+        button {
+
+            border: none;
+
+            padding: 15px 35px;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        #yesBtn {
+
+            background: white;
+
+            color: #ff3d68;
+
+            box-shadow:
+                0 8px 20px
+                rgba(120, 0, 40, 0.25);
+        }
+
+
+        #yesBtn:hover {
+
+            transform: scale(1.12);
+
+            box-shadow:
+                0 12px 30px
+                rgba(120, 0, 40, 0.35);
+        }
+
+
+        #noBtn {
+
+            background: #ff416c;
+
+            color: white;
+
+            position: relative;
+
+            box-shadow:
+                0 8px 20px
+                rgba(120, 0, 40, 0.25);
+        }
+
+
+        #escapeMessage {
+
+            height: 30px;
+
+            margin-top: 25px;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================================
+           PANTALLA FINAL
+        ========================================= */
+
+        #finalScreen {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: none;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-direction: column;
+
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #ffcad9,
+                    #ff5c8a
+                );
+
+            z-index: 100;
+
+            padding: 25px;
+
+            animation:
+                finalAppear 1s ease;
+        }
+
+
+        @keyframes finalAppear {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        #finalScreen h2 {
+
+            color: white;
+
+            font-size:
+                clamp(40px, 8vw, 75px);
+
+            text-shadow:
+                0 5px 15px
+                rgba(100, 0, 30, 0.3);
+
+            animation:
+                heartbeat 1.2s infinite;
+        }
+
+
+        #finalScreen p {
+
+            color: white;
+
+            font-size: 24px;
+
+            margin-top: 25px;
+
+            max-width: 650px;
+
+            line-height: 1.6;
+        }
+
+
+        .final-love {
+
+            font-size: 80px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================================
+           ELEMENTOS QUE CAEN
+        ========================================= */
+
+        .falling {
+
+            position: fixed;
+
+            top: -100px;
+
+            pointer-events: none;
+
+            z-index: 150;
+
+            animation:
+                falling linear forwards;
+        }
+
+
+        @keyframes falling {
+
+            from {
+
+                transform:
+                    translateY(-100px)
+                    rotate(0deg);
+
+                opacity: 1;
+            }
+
+            to {
+
+                transform:
+                    translateY(110vh)
+                    rotate(720deg);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .envelope-container {
+
+                width: 280px;
+
+                height: 195px;
+            }
+
+            .envelope-body::before {
+
+                border-top-width: 80px;
+
+                border-bottom-width: 80px;
+
+                border-left-width: 140px;
+            }
+
+            .envelope-body::after {
+
+                border-top-width: 80px;
+
+                border-bottom-width: 80px;
+
+                border-right-width: 140px;
+            }
+
+            .envelope-container.open
+            .letter {
+
+                transform:
+                    translateY(-125px);
+            }
+
+            #mainCard {
+
+                padding:
+                    40px 20px;
+            }
+
+            .main-heart {
+
+                font-size: 65px;
+            }
+
+            .description {
+
+                font-size: 16px;
+            }
+
+            .buttons {
+
+                flex-direction: column;
+
+                align-items: center;
+
+                gap: 15px;
+            }
+
+            button {
+
+                width: 180px;
+            }
+
+            #finalScreen h2 {
+
+                font-size: 42px;
+            }
+
+            #finalScreen p {
+
+                font-size: 19px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- =====================================
+         PANTALLA DEL SOBRE
+    ====================================== -->
+
+    <div id="envelopeScreen">
+
+        <h2 class="envelope-title">
+            💌 Tengo algo para ti...
+        </h2>
+
+
+        <div
+            class="envelope-container"
+            id="envelope"
+        >
+
+            <div class="envelope">
+
+                <!-- Carta -->
+
+                <div class="letter">
+
+                    <span>
+                        💖
+                    </span>
+
+                </div>
+
+
+                <!-- Cuerpo -->
+
+                <div class="envelope-body"></div>
+
+
+                <!-- Tapa -->
+
+                <div class="envelope-flap"></div>
+
+            </div>
+
+        </div>
+
+
+        <p class="open-text">
+            💕 Haz clic en el sobre 💕
+        </p>
+
+    </div>
+
+
+    <!-- =====================================
+         PREGUNTA DE SAN VALENTÍN
+    ====================================== -->
+
+    <div id="mainCard">
+
+        <div class="main-heart">
+            ❤️
+        </div>
+
+
+        <h1>
+            ¿Quieres ser mi<br>
+            San Valentín?
+        </h1>
+
+
+        <p class="description">
+
+            Tengo una pregunta muy importante
+            que hacerte... 🥺💕
+
+            <br>
+
+            Y espero que tu respuesta sea
+            la correcta. 😏❤️
+
+        </p>
+
+
+        <div class="buttons">
+
+            <button id="yesBtn">
+                SÍ ❤️
+            </button>
+
+
+            <button id="noBtn">
+                NO 😢
+            </button>
+
+        </div>
+
+
+        <div id="escapeMessage"></div>
+
+    </div>
+
+
+    <!-- =====================================
+         PANTALLA FINAL
+    ====================================== -->
+
+    <div id="finalScreen">
+
+        <div class="final-love">
+            💖
+        </div>
+
+
+        <h2>
+            ¡YO SABÍA QUE QUERÍAS! ❤️
+        </h2>
+
+
+        <p>
+
+            Sabía que no podrías decirme que no. 🥰💕
+
+            <br><br>
+
+            Ahora oficialmente eres mi
+            <strong>San Valentín</strong>. 🌹❤️
+
+            <br><br>
+
+            Te quiero muchísimo. 💖
+
+        </p>
+
+    </div>
+
+
+    <script>
+
+
+        /* =====================================
+           CORAZONES DEL FONDO
+        ===================================== */
+
+        const backgroundContainer =
+            document.createElement("div");
+
+        document.body.appendChild(
+            backgroundContainer
+        );
+
+
+        function createBackgroundHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.className =
+                "background-heart";
+
+            const hearts = [
+                "❤️",
+                "💕",
+                "💗",
+                "💖",
+                "💘"
+            ];
+
+            heart.innerText =
+                hearts[
+                    Math.floor(
+                        Math.random() *
+                        hearts.length
+                    )
+                ];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 30)
+                + "px";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 7)
+                + "s";
+
+            backgroundContainer.appendChild(
+                heart
+            );
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 12000);
+        }
+
+
+        setInterval(
+            createBackgroundHeart,
+            500
+        );
+
+
+        /* =====================================
+           ABRIR SOBRE
+        ===================================== */
+
+        const envelope =
+            document.getElementById(
+                "envelope"
+            );
+
+        const envelopeScreen =
+            document.getElementById(
+                "envelopeScreen"
+            );
+
+        const mainCard =
+            document.getElementById(
+                "mainCard"
+            );
+
+
+        envelope.addEventListener(
+            "click",
+            () => {
+
+                /* Abrimos */
+
+                envelope.classList.add(
+                    "open"
+                );
+
+
+                /* Después de la animación
+                   mostramos la pregunta */
+
+                setTimeout(() => {
+
+                    envelopeScreen.classList.add(
+                        "hidden"
+                    );
+
+                    setTimeout(() => {
+
+                        mainCard.style.display =
+                            "block";
+
+                    }, 700);
+
+                }, 1800);
+
+            }
+        );
+
+
+        /* =====================================
+           BOTÓN NO
+        ===================================== */
+
+        const noBtn =
+            document.getElementById(
+                "noBtn"
+            );
+
+        const yesBtn =
+            document.getElementById(
+                "yesBtn"
+            );
+
+        const message =
+            document.getElementById(
+                "escapeMessage"
+            );
+
+
+        let attempts = 0;
+
+
+        const messages = [
+
+            "🥺 ¿Segura?",
+
+            "😭 Piénsalo otra vez...",
+
+            "😏 Ese botón no funciona.",
+
+            "❤️ No puedes escapar.",
+
+            "😂 ¡Casi me das al NO!",
+
+            "🥰 Sabes que quieres decir que SÍ.",
+
+            "😈 ¡Ese botón es inalcanzable!",
+
+            "💕 Solo tienes una opción..."
+
+        ];
+
+
+        function escapeButton() {
+
+            attempts++;
+
+
+            message.innerText =
+                messages[
+                    Math.min(
+                        attempts - 1,
+                        messages.length - 1
+                    )
+                ];
+
+
+            if (window.innerWidth > 600) {
+
+                const buttonWidth =
+                    noBtn.offsetWidth;
+
+                const buttonHeight =
+                    noBtn.offsetHeight;
+
+
+                const maxX =
+                    window.innerWidth -
+                    buttonWidth -
+                    30;
+
+                const maxY =
+                    window.innerHeight -
+                    buttonHeight -
+                    30;
+
+
+                const randomX =
+                    Math.random() *
+                    maxX;
+
+
+                const randomY =
+                    Math.random() *
+                    maxY;
+
+
+                noBtn.style.position =
+                    "fixed";
+
+                noBtn.style.left =
+                    randomX + "px";
+
+                noBtn.style.top =
+                    randomY + "px";
+
+                noBtn.style.zIndex =
+                    "200";
+            }
+
+
+            /* Hacemos crecer el SÍ */
+
+            const newSize =
+                Math.min(
+                    1 + attempts * 0.08,
+                    1.6
+                );
+
+
+            yesBtn.style.transform =
+                `scale(${newSize})`;
+
+        }
+
+
+        noBtn.addEventListener(
+            "mouseenter",
+            escapeButton
+        );
+
+
+        noBtn.addEventListener(
+            "click",
+            function(event) {
+
+                event.preventDefault();
+
+                escapeButton();
+
+            }
+        );
+
+
+        /* =====================================
+           BOTÓN SÍ
+        ===================================== */
+
+        yesBtn.addEventListener(
+            "click",
+            acceptValentine
+        );
+
+
+        function acceptValentine() {
+
+            mainCard.style.display =
+                "none";
+
+
+            const finalScreen =
+                document.getElementById(
+                    "finalScreen"
+                );
+
+
+            finalScreen.style.display =
+                "flex";
+
+
+            /* Corazones */
+
+            createFallingElements(
+
+                [
+                    "❤️",
+                    "💖",
+                    "💕",
+                    "💗",
+                    "💘"
+                ],
+
+                100
+
+            );
+
+
+            /* Flores */
+
+            createFallingElements(
+
+                [
+                    "🌹",
+                    "🌸",
+                    "🌷",
+                    "🌺",
+                    "💐"
+                ],
+
+                70
+
+            );
+
+
+            /* Confeti */
+
+            createFallingElements(
+
+                [
+                    "✨",
+                    "🎉",
+                    "💖",
+                    "❤️",
+                    "🌸"
+                ],
+
+                80
+
+            );
+
+        }
+
+
+        /* =====================================
+           CREAR ANIMACIONES
+        ===================================== */
+
+        function createFallingElements(
+            elements,
+            amount
+        ) {
+
+            for (
+                let i = 0;
+                i < amount;
+                i++
+            ) {
+
+                const element =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                element.className =
+                    "falling";
+
+
+                element.innerText =
+                    elements[
+                        Math.floor(
+                            Math.random() *
+                            elements.length
+                        )
+                    ];
+
+
+                element.style.left =
+                    Math.random() * 100
+                    + "vw";
+
+
+                element.style.fontSize =
+                    (20 +
+                    Math.random() * 40)
+                    + "px";
+
+
+                element.style.animationDuration =
+                    (3 +
+                    Math.random() * 5)
+                    + "s";
+
+
+                element.style.animationDelay =
+                    Math.random() * 3
+                    + "s";
+
+
+                document.body.appendChild(
+                    element
+                );
+
+
+                setTimeout(() => {
+
+                    element.remove();
+
+                }, 9000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
